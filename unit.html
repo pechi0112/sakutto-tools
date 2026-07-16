@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>単位変換（長さ・重さ・温度） | サクッとツール</title>
+<meta name="description" content="長さ（cm⇔インチ、km⇔マイル）、重さ（kg⇔ポンド、g⇔オンス）、温度（摂氏⇔華氏⇔ケルビン）を無料で相互変換。入力と同時に結果を表示し、データはサーバーに送信されません。">
+<!-- TODO: ドメイン確定後、canonical と og:url の https://example.com/ を実際のURLに置換してください -->
+<link rel="canonical" href="https://example.com/unit.html">
+<meta property="og:title" content="単位変換（長さ・重さ・温度） | サクッとツール">
+<meta property="og:description" content="長さ・重さ・温度の単位をブラウザだけで即変換できる無料ツール。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://example.com/unit.html">
+<meta property="og:site_name" content="サクッとツール">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232563eb'/%3E%3Ctext x='50' y='72' font-size='58' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%E3%82%B5%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="site-logo" href="index.html">サクッと<span class="logo-accent">ツール</span></a>
+    <nav class="site-nav" aria-label="ツール一覧">
+      <a href="moji-count.html">文字数カウント</a>
+      <a href="image-resize.html">画像リサイズ</a>
+      <a href="wareki.html">和暦変換</a>
+      <a href="discount.html">割引・税計算</a>
+      <a href="password.html">パスワード生成</a>
+      <a href="unit.html">単位変換</a>
+      <a href="loan.html">ローン計算</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+
+    <h1 class="page-title">単位変換（長さ・重さ・温度）</h1>
+    <p class="lead">センチとインチ、キログラムとポンド、摂氏と華氏など、日常でよく出会う単位を入力と同時に変換します。</p>
+    <p class="privacy-note">入力データはサーバーに送信されません。すべての処理はお使いのブラウザ内で完結します。</p>
+
+    <!-- AD SLOT: 審査通過後にAdSenseコードをここに挿入（コンテンツ上部） -->
+
+    <section class="card" aria-label="単位変換ツール">
+      <div class="tabs" role="tablist" aria-label="変換カテゴリ">
+        <button type="button" class="btn-sub tab-btn active" data-category="length">長さ</button>
+        <button type="button" class="btn-sub tab-btn" data-category="weight">重さ</button>
+        <button type="button" class="btn-sub tab-btn" data-category="temp">温度</button>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="unit-value">数値</label>
+          <input type="number" id="unit-value" step="any" placeholder="例: 100">
+        </div>
+        <div class="field">
+          <label for="unit-from">変換元</label>
+          <select id="unit-from"></select>
+        </div>
+        <div class="field">
+          <label for="unit-to">変換先</label>
+          <select id="unit-to"></select>
+        </div>
+      </div>
+      <div class="btn-group">
+        <button type="button" id="unit-swap-btn" class="btn-sub">変換元⇔変換先を入れ替え</button>
+      </div>
+      <div id="unit-result" class="result-box"></div>
+    </section>
+
+    <section>
+      <h2>使い方</h2>
+      <ol>
+        <li>「長さ」「重さ」「温度」からカテゴリを選びます。</li>
+        <li>数値を入力し、変換元と変換先の単位を選ぶと、結果が自動で表示されます。</li>
+        <li>「変換元⇔変換先を入れ替え」ボタンで逆方向の変換にすぐ切り替えられます。</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>仕組み・解説</h2>
+      <h3>基準単位を経由した換算</h3>
+      <p>長さはメートル、重さはキログラムという国際単位系（SI）の基準単位にいったん換算してから、目的の単位に変換しています。たとえば「100cm → インチ」なら、100cm ＝ 1m ＝ 1 ÷ 0.0254 ≒ 39.37インチという流れです。1インチ＝2.54cm、1ポンド＝453.59237gのような換算係数は国際的に定義された正確な値を使用しています。</p>
+      <h3>温度だけは式が異なる</h3>
+      <p>温度は掛け算だけでは変換できず、次の式を使います。</p>
+      <ul>
+        <li>摂氏 → 華氏: ℉ ＝ ℃ × 9 ÷ 5 ＋ 32</li>
+        <li>華氏 → 摂氏: ℃ ＝（℉ − 32）× 5 ÷ 9</li>
+        <li>摂氏 → ケルビン: K ＝ ℃ ＋ 273.15</li>
+      </ul>
+      <h3>よく使う換算の目安</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>換算</th><th>値</th></tr></thead>
+          <tbody>
+            <tr><td>1インチ</td><td>2.54cm（定義値）</td></tr>
+            <tr><td>1フィート</td><td>30.48cm（12インチ）</td></tr>
+            <tr><td>1マイル</td><td>約1.609km</td></tr>
+            <tr><td>1ポンド</td><td>約453.6g</td></tr>
+            <tr><td>1オンス</td><td>約28.35g</td></tr>
+            <tr><td>体温36.5℃</td><td>97.7℉</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>よくある質問</h2>
+      <div class="faq-item">
+        <h3>計算結果の精度はどのくらいですか？</h3>
+        <p>換算係数は国際的な定義値を使い、有効数字10桁で丸めて表示しています。日常用途はもちろん、レポートや資料作成にも十分な精度です。</p>
+      </div>
+      <div class="faq-item">
+        <h3>華氏100度は暑いのですか？</h3>
+        <p>華氏100℉は摂氏約37.8℃で、真夏日を超える暑さです。アメリカの天気予報で「100度超え」と言われたら猛暑のことです。逆に華氏32℉が摂氏0℃（氷点）にあたります。</p>
+      </div>
+      <div class="faq-item">
+        <h3>尺・寸・坪などの日本の単位には対応していますか？</h3>
+        <p>現在は国際的に使用頻度の高い長さ・重さ・温度の単位に対応しており、尺貫法には対応していません。参考として、1尺≒30.3cm、1寸≒3.03cm、1坪≒3.306平方メートルです。</p>
+      </div>
+      <div class="faq-item">
+        <h3>入力した数値が記録されることはありますか？</h3>
+        <p>ありません。変換はすべてブラウザ内のJavaScriptで行われ、入力値がサーバーへ送信されることはありません。</p>
+      </div>
+    </section>
+
+    <!-- AD SLOT: 審査通過後にAdSenseコードをここに挿入（コンテンツ下部） -->
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <nav class="footer-nav" aria-label="サイト情報">
+      <a href="index.html">ホーム</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="about.html">運営者情報</a>
+      <a href="contact.html">お問い合わせ</a>
+    </nav>
+    <p class="copyright">&copy; 2026 サクッとツール</p>
+  </div>
+</footer>
+
+<script src="js/unit.js"></script>
+</body>
+</html>

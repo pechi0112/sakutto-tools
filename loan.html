@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ローン返済シミュレーター（元利均等） | サクッとツール</title>
+<meta name="description" content="借入額・年利・返済期間を入力するだけで、毎月の返済額・総返済額・利息総額を無料で計算。住宅ローンや自動車ローンの目安づくりに。元利均等返済方式に対応、データはサーバーに送信されません。">
+<!-- TODO: ドメイン確定後、canonical と og:url の https://example.com/ を実際のURLに置換してください -->
+<link rel="canonical" href="https://example.com/loan.html">
+<meta property="og:title" content="ローン返済シミュレーター（元利均等） | サクッとツール">
+<meta property="og:description" content="借入額・年利・期間から毎月の返済額と利息総額を即計算できる無料シミュレーター。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://example.com/loan.html">
+<meta property="og:site_name" content="サクッとツール">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232563eb'/%3E%3Ctext x='50' y='72' font-size='58' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%E3%82%B5%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="site-logo" href="index.html">サクッと<span class="logo-accent">ツール</span></a>
+    <nav class="site-nav" aria-label="ツール一覧">
+      <a href="moji-count.html">文字数カウント</a>
+      <a href="image-resize.html">画像リサイズ</a>
+      <a href="wareki.html">和暦変換</a>
+      <a href="discount.html">割引・税計算</a>
+      <a href="password.html">パスワード生成</a>
+      <a href="unit.html">単位変換</a>
+      <a href="loan.html">ローン計算</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+
+    <h1 class="page-title">ローン返済シミュレーター（元利均等）</h1>
+    <p class="lead">借入額・年利・返済期間の3つを入力するだけで、毎月の返済額・総返済額・利息総額を計算します。住宅ローンや自動車ローンの目安づくりにご利用ください。</p>
+    <p class="privacy-note">入力データはサーバーに送信されません。すべての計算はお使いのブラウザ内で完結します。</p>
+
+    <!-- AD SLOT: 審査通過後にAdSenseコードをここに挿入（コンテンツ上部） -->
+
+    <section class="card" aria-label="ローン返済シミュレーター">
+      <div class="row">
+        <div class="field">
+          <label for="loan-principal">借入額（万円）</label>
+          <input type="number" id="loan-principal" min="1" step="1" placeholder="例: 3000">
+        </div>
+        <div class="field">
+          <label for="loan-rate">年利（%）</label>
+          <input type="number" id="loan-rate" min="0" max="50" step="0.01" placeholder="例: 1.5">
+        </div>
+        <div class="field">
+          <label for="loan-years">返済期間（年）</label>
+          <input type="number" id="loan-years" min="1" max="100" step="1" placeholder="例: 35">
+        </div>
+      </div>
+      <div class="btn-group">
+        <button type="button" id="loan-calc-btn" class="btn">計算する</button>
+      </div>
+      <div id="loan-result" class="result-box"><span class="note-text">借入額・年利・返済期間を入力して「計算する」を押してください。</span></div>
+    </section>
+
+    <section>
+      <h2>使い方</h2>
+      <ol>
+        <li>借入額を「万円」単位で入力します（3,000万円なら「3000」）。</li>
+        <li>年利を%で入力します（1.5%なら「1.5」。小数点2桁まで指定できます）。</li>
+        <li>返済期間を年数で入力し、「計算する」を押すと、毎月の返済額・返済回数・総返済額・利息総額が表示されます。</li>
+        <li>金利や期間を変えて何度でも計算し、無理のない返済プランを比較検討してください。</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>仕組み・解説</h2>
+      <h3>元利均等返済とは</h3>
+      <p>元利均等返済は、毎月の返済額（元金＋利息）が完済までずっと一定になる返済方式です。返済初期は利息の割合が大きく、返済が進むにつれて元金の割合が増えていきます。毎月の支払いが一定で家計管理がしやすいため、住宅ローンで最も一般的に使われています。</p>
+      <h3>毎月返済額の計算式</h3>
+      <p>月利をr（＝年利÷12）、返済回数をn（＝年数×12）とすると、毎月返済額は次の式で求められます。</p>
+      <p><strong>毎月返済額 ＝ 借入額 × r × (1＋r)ⁿ ÷ ｛(1＋r)ⁿ − 1｝</strong></p>
+      <p>たとえば借入額3,000万円・年利1.5%・35年返済の場合、月利r＝0.00125、返済回数n＝420回で、毎月返済額は約91,855円、総返済額は約3,858万円（うち利息約858万円）になります。なお金利が0%の場合はこの式が使えない（分母が0になる）ため、単純に「借入額 ÷ 返済回数」で計算しています。</p>
+      <h3>元金均等返済との違い</h3>
+      <p>もう1つの代表的な方式である「元金均等返済」は、元金を毎月同じ額ずつ返し、利息を上乗せする方式です。初期の返済額は元利均等より大きくなりますが、利息総額は少なくなります。本ツールは元利均等方式のみに対応しています。</p>
+    </section>
+
+    <section>
+      <h2>よくある質問</h2>
+      <div class="faq-item">
+        <h3>銀行のシミュレーション結果と数円〜数百円ずれるのはなぜですか？</h3>
+        <p>金融機関ごとに端数処理（円未満の切り捨て・四捨五入）や最終回の調整方法が異なるためです。本ツールは毎月返済額を四捨五入して総額を計算する概算方式のため、実際の返済予定表とはわずかに差が出ることがあります。契約前には必ず金融機関の正式な試算をご確認ください。</p>
+      </div>
+      <div class="faq-item">
+        <h3>ボーナス払いには対応していますか？</h3>
+        <p>現在は毎月払いのみの対応です。ボーナス併用払いの場合は、借入額からボーナス返済分の元金を差し引いた額を入力すると、毎月払い分の目安が計算できます。</p>
+      </div>
+      <div class="faq-item">
+        <h3>変動金利のローンでも使えますか？</h3>
+        <p>入力した金利が全期間続く前提の計算のため、変動金利の将来の返済額を正確に予測することはできません。ただし「金利が2%に上がったら毎月いくらになるか」のような感度チェックには便利です。金利を変えて何度か計算してみてください。</p>
+      </div>
+      <div class="faq-item">
+        <h3>利息総額を減らすにはどうすればいいですか？</h3>
+        <p>一般に「期間を短くする」「金利の低いローンに借り換える」「繰り上げ返済をする」の3つが有効です。本ツールで期間を5年短くした場合などを計算すると、利息総額の差を具体的に確認できます。</p>
+      </div>
+    </section>
+
+    <!-- AD SLOT: 審査通過後にAdSenseコードをここに挿入（コンテンツ下部） -->
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <nav class="footer-nav" aria-label="サイト情報">
+      <a href="index.html">ホーム</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="about.html">運営者情報</a>
+      <a href="contact.html">お問い合わせ</a>
+    </nav>
+    <p class="copyright">&copy; 2026 サクッとツール</p>
+  </div>
+</footer>
+
+<script src="js/loan.js"></script>
+</body>
+</html>

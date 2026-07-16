@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>画像リサイズ・圧縮 | サクッとツール</title>
+<meta name="description" content="画像をドラッグ&ドロップするだけでブラウザ内でリサイズ・圧縮できる無料ツール。幅指定・品質調整・JPEG/PNG/WebP出力に対応。画像はサーバーにアップロードされないので安心です。">
+<!-- TODO: ドメイン確定後、canonical と og:url の https://example.com/ を実際のURLに置換してください -->
+<link rel="canonical" href="https://example.com/image-resize.html">
+<meta property="og:title" content="画像リサイズ・圧縮 | サクッとツール">
+<meta property="og:description" content="ブラウザ内で完結する画像リサイズ・圧縮ツール。JPEG/PNG/WebP対応。画像はアップロードされません。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://example.com/image-resize.html">
+<meta property="og:site_name" content="サクッとツール">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232563eb'/%3E%3Ctext x='50' y='72' font-size='58' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%E3%82%B5%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="site-logo" href="index.html">サクッと<span class="logo-accent">ツール</span></a>
+    <nav class="site-nav" aria-label="ツール一覧">
+      <a href="moji-count.html">文字数カウント</a>
+      <a href="image-resize.html">画像リサイズ</a>
+      <a href="wareki.html">和暦変換</a>
+      <a href="discount.html">割引・税計算</a>
+      <a href="password.html">パスワード生成</a>
+      <a href="unit.html">単位変換</a>
+      <a href="loan.html">ローン計算</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+
+    <h1 class="page-title">画像リサイズ・圧縮</h1>
+    <p class="lead">画像をドラッグ&amp;ドロップするだけで、幅を指定して縮小し、JPEG / PNG / WebP形式で保存できます。</p>
+    <p class="privacy-note">入力データはサーバーに送信されません。画像の処理はすべてお使いのブラウザ内で完結し、どこにもアップロードされません。</p>
+
+    <!-- AD SLOT: 審査通過後にAdSenseコードをここに挿入（コンテンツ上部） -->
+
+    <section class="card" aria-label="画像リサイズツール">
+      <div id="drop-zone" class="drop-zone" role="button" tabindex="0" aria-label="画像を選択またはドロップ">
+        <p><strong>ここに画像をドラッグ&amp;ドロップ</strong></p>
+        <p class="drop-sub">またはクリックしてファイルを選択（JPEG / PNG / WebP / GIF対応）</p>
+      </div>
+      <input type="file" id="file-input" accept="image/*" hidden>
+      <p id="original-info" class="note-text"></p>
+
+      <div id="resize-controls" hidden>
+        <div class="row">
+          <div class="field">
+            <label for="resize-width">幅（px）— 高さは縦横比を保って自動計算</label>
+            <input type="number" id="resize-width" min="1" step="1">
+            <div class="btn-group">
+              <button type="button" class="btn-sub width-preset" data-width="1920">1920</button>
+              <button type="button" class="btn-sub width-preset" data-width="1280">1280</button>
+              <button type="button" class="btn-sub width-preset" data-width="800">800</button>
+              <button type="button" class="btn-sub width-preset" data-width="640">640</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="format-select">出力形式</label>
+            <select id="format-select">
+              <option value="jpeg">JPEG（写真向け・軽い）</option>
+              <option value="png">PNG（透過対応・可逆）</option>
+              <option value="webp">WebP（高圧縮・Web向け）</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="quality-slider">品質: <span id="quality-label">80%</span></label>
+          <input type="range" id="quality-slider" min="10" max="100" step="5" value="80">
+        </div>
+        <button type="button" id="process-btn" class="btn">リサイズ・変換する</button>
+      </div>
+
+      <div id="result-area"></div>
+    </section>
+
+    <section>
+      <h2>使い方</h2>
+      <ol>
+        <li>点線の枠内に画像ファイルをドラッグ&amp;ドロップするか、枠をクリックしてファイルを選択します。</li>
+        <li>「幅（px）」に縮小後の横幅を入力します。高さは縦横比を保ったまま自動で計算されます。よく使うサイズ（1920 / 1280 / 800 / 640）はボタンで一発入力できます。</li>
+        <li>出力形式（JPEG / PNG / WebP）と品質（JPEG・WebPのみ）を選びます。迷ったらJPEG・品質80%がおすすめです。</li>
+        <li>「リサイズ・変換する」を押すと、変換後のファイルサイズとプレビューが表示されます。「ダウンロード」ボタンで保存してください。</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>仕組み・解説</h2>
+      <h3>ブラウザ内で完結するリサイズ処理</h3>
+      <p>このツールはHTML5のCanvas（キャンバス）機能を使い、お使いの端末の中だけで画像を縮小・再圧縮しています。一般的な画像圧縮サイトのように画像をサーバーへアップロードしないため、社外秘の資料や個人的な写真でも安心して処理できます。通信も発生しないので大きな画像でも高速です。</p>
+      <h3>JPEG / PNG / WebP の使い分け</h3>
+      <p><strong>JPEG</strong>は写真に向いた形式で、品質を下げるほどファイルが小さくなります（非可逆圧縮）。<strong>PNG</strong>は図やスクリーンショット、透過が必要な画像に向いた可逆圧縮で、品質設定はありません。<strong>WebP</strong>は同じ画質ならJPEGより2〜3割小さくできる新しい形式で、現在の主要ブラウザはすべて表示に対応しています。</p>
+      <h3>品質設定の目安</h3>
+      <p>JPEG・WebPの品質は70〜85%にすると、見た目の劣化がほとんど分からないままファイルサイズを大きく減らせます。SNS投稿やブログ掲載なら80%前後、とにかく軽くしたい場合は60%程度を試してください。なお、透過情報を持つPNGをJPEGに変換した場合、JPEGは透過を扱えないため透過部分は白色で塗りつぶされます。</p>
+    </section>
+
+    <section>
+      <h2>よくある質問</h2>
+      <div class="faq-item">
+        <h3>画像がサーバーにアップロードされることはありませんか？</h3>
+        <p>ありません。読み込み・縮小・圧縮・保存まで、すべてお使いのブラウザの中だけで行われます。通信自体が発生しないため、機密性の高い画像でも安心してご利用いただけます。</p>
+      </div>
+      <div class="faq-item">
+        <h3>どのくらい大きな画像まで処理できますか？</h3>
+        <p>一般的なスマートフォンやデジタルカメラの写真（数千万画素程度）まで問題なく処理できます。ただし処理はお使いの端末のメモリで行われるため、極端に大きな画像（1億画素超など）では動作が遅くなったり失敗したりする場合があります。</p>
+      </div>
+      <div class="faq-item">
+        <h3>画像を拡大することもできますか？</h3>
+        <p>元の幅より大きい値を入力すれば拡大も可能です。ただし拡大は画素を引き伸ばす処理のため、画質は元画像より粗くなります。基本的には縮小での利用をおすすめします。</p>
+      </div>
+      <div class="faq-item">
+        <h3>複数の画像をまとめて変換できますか？</h3>
+        <p>現在は1枚ずつの処理に対応しています。2枚目以降は、変換・ダウンロード後に次の画像をドロップしてください。</p>
+      </div>
+    </section>
+
+    <!-- AD SLOT: 審査通過後にAdSenseコードをここに挿入（コンテンツ下部） -->
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <nav class="footer-nav" aria-label="サイト情報">
+      <a href="index.html">ホーム</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="about.html">運営者情報</a>
+      <a href="contact.html">お問い合わせ</a>
+    </nav>
+    <p class="copyright">&copy; 2026 サクッとツール</p>
+  </div>
+</footer>
+
+<script src="js/image-resize.js"></script>
+</body>
+</html>

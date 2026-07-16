@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>割引・消費税計算 | サクッとツール</title>
+<meta name="description" content="「30%オフでいくら？」「税込・税抜価格は？」を即計算する無料ツール。割引後の価格と割引額、消費税8%・10%の税込⇔税抜変換に対応。買い物や経理の確認に便利です。">
+<!-- TODO: ドメイン確定後、canonical と og:url の https://example.com/ を実際のURLに置換してください -->
+<link rel="canonical" href="https://example.com/discount.html">
+<meta property="og:title" content="割引・消費税計算 | サクッとツール">
+<meta property="og:description" content="割引後価格と消費税（8%・10%）の税込⇔税抜を即計算できる無料ツール。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://example.com/discount.html">
+<meta property="og:site_name" content="サクッとツール">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232563eb'/%3E%3Ctext x='50' y='72' font-size='58' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%E3%82%B5%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="site-logo" href="index.html">サクッと<span class="logo-accent">ツール</span></a>
+    <nav class="site-nav" aria-label="ツール一覧">
+      <a href="moji-count.html">文字数カウント</a>
+      <a href="image-resize.html">画像リサイズ</a>
+      <a href="wareki.html">和暦変換</a>
+      <a href="discount.html">割引・税計算</a>
+      <a href="password.html">パスワード生成</a>
+      <a href="unit.html">単位変換</a>
+      <a href="loan.html">ローン計算</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+
+    <h1 class="page-title">割引・消費税計算</h1>
+    <p class="lead">「○%オフでいくらになる？」「この税込価格の本体価格は？」を入力と同時に計算します。消費税は8%（軽減税率）と10%に対応しています。</p>
+    <p class="privacy-note">入力データはサーバーに送信されません。すべての処理はお使いのブラウザ内で完結します。</p>
+
+    <!-- AD SLOT: 審査通過後にAdSenseコードをここに挿入（コンテンツ上部） -->
+
+    <section class="card" aria-label="割引計算ツール">
+      <h2 style="margin-top:0">割引計算（○%オフ）</h2>
+      <div class="row">
+        <div class="field">
+          <label for="disc-price">元の価格（円）</label>
+          <input type="number" id="disc-price" min="0" placeholder="例: 4980">
+        </div>
+        <div class="field">
+          <label for="disc-rate">割引率（%）</label>
+          <input type="number" id="disc-rate" min="0" max="100" placeholder="例: 30">
+        </div>
+      </div>
+      <div class="btn-group">
+        <button type="button" class="btn-sub disc-preset" data-rate="10">10%オフ</button>
+        <button type="button" class="btn-sub disc-preset" data-rate="20">20%オフ</button>
+        <button type="button" class="btn-sub disc-preset" data-rate="30">30%オフ</button>
+        <button type="button" class="btn-sub disc-preset" data-rate="50">半額</button>
+      </div>
+      <div id="disc-result" class="result-box"></div>
+    </section>
+
+    <section class="card" aria-label="消費税計算ツール">
+      <h2 style="margin-top:0">消費税計算（税込⇔税抜）</h2>
+      <div class="field">
+        <label for="tax-amount">金額（円）</label>
+        <input type="number" id="tax-amount" min="0" placeholder="例: 1000">
+      </div>
+      <div class="field">
+        <label>計算の方向</label>
+        <div class="check-row">
+          <label><input type="radio" name="tax-direction" value="add" checked>税抜 → 税込（税を加える）</label>
+          <label><input type="radio" name="tax-direction" value="remove">税込 → 税抜（税を除く）</label>
+        </div>
+      </div>
+      <div class="field">
+        <label>税率</label>
+        <div class="check-row">
+          <label><input type="radio" name="tax-rate" value="10" checked>10%（標準税率）</label>
+          <label><input type="radio" name="tax-rate" value="8">8%（軽減税率）</label>
+        </div>
+      </div>
+      <div id="tax-result" class="result-box"></div>
+    </section>
+
+    <section>
+      <h2>使い方</h2>
+      <ol>
+        <li><strong>割引計算:</strong> 元の価格と割引率を入力すると、割引後の価格と割引額が自動で表示されます。よく使う割引率（10%・20%・30%・半額）はボタンで一発入力できます。</li>
+        <li><strong>消費税計算:</strong> 金額を入力し、「税抜→税込」か「税込→税抜」かを選び、税率（10%または8%）を選ぶと自動で計算されます。</li>
+        <li>結果は入力のたびに即時更新されるので、価格を変えながら比較検討できます。</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>仕組み・解説</h2>
+      <h3>割引計算の式</h3>
+      <p>割引後の価格は「元の価格 ×（1 − 割引率 ÷ 100）」で計算します。たとえば4,980円の30%オフなら、4,980 × 0.7 ＝ 3,486円です。「30%オフ」は「70%の価格で買える」と読み替えると暗算しやすくなります。</p>
+      <h3>消費税の計算式</h3>
+      <p>税抜価格から税込価格は「税抜 × 1.10（8%なら × 1.08）」、税込価格から税抜価格は「税込 ÷ 1.10（8%なら ÷ 1.08）」で求めます。よくある間違いが「税込価格 × 0.9」で税抜を出す方法で、これは正しい値になりません（10%の税を除くには1.1で割る必要があります）。</p>
+      <h3>8%と10%の使い分け（軽減税率）</h3>
+      <p>2019年10月から消費税は標準税率10%になりましたが、「酒類・外食を除く飲食料品」と「定期購読の新聞」には軽減税率8%が適用されています。同じ食べ物でも、持ち帰りは8%・店内飲食は10%になるなど、購入方法で税率が変わる場合があります。</p>
+      <h3>端数（1円未満）の扱い</h3>
+      <p>本ツールでは1円未満を四捨五入して表示しています。実際の店舗では切り捨て・切り上げ・四捨五入のどれを使うかは事業者ごとに決められるため、レシートの金額と1円程度ずれることがあります。</p>
+    </section>
+
+    <section>
+      <h2>よくある質問</h2>
+      <div class="faq-item">
+        <h3>「30%オフからさらに20%オフ」はいくらになりますか？</h3>
+        <p>50%オフにはなりません。割引は掛け算で重なるため、0.7 × 0.8 ＝ 0.56、つまり44%オフ相当です。本ツールで一度目の割引後価格を出し、その金額を元の価格欄に入れ直して二度目の割引率で計算してください。</p>
+      </div>
+      <div class="faq-item">
+        <h3>計算結果がレシートと1円ずれるのはなぜですか？</h3>
+        <p>1円未満の端数処理（切り捨て・切り上げ・四捨五入）が店舗によって異なるためです。本ツールは四捨五入で計算しています。また、店舗によっては商品ごとではなく合計金額に対して税を計算する場合もあり、その場合も数円の差が出ることがあります。</p>
+      </div>
+      <div class="faq-item">
+        <h3>軽減税率8%はどんなものに適用されますか？</h3>
+        <p>主に「酒類・外食を除く飲食料品」と「週2回以上発行される定期購読の新聞」です。たとえばスーパーで買う食品や持ち帰りの弁当は8%、レストランでの食事やお酒は10%です。</p>
+      </div>
+      <div class="faq-item">
+        <h3>割引と消費税はどちらを先に計算しますか？</h3>
+        <p>一般的な店舗では「税抜価格を割引してから消費税を加える」計算です。ただし表示価格（税込）から割引するお店もあります。どちらの方式でも、本ツールの割引計算と消費税計算を順に使えば確認できます。</p>
+      </div>
+    </section>
+
+    <!-- AD SLOT: 審査通過後にAdSenseコードをここに挿入（コンテンツ下部） -->
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <nav class="footer-nav" aria-label="サイト情報">
+      <a href="index.html">ホーム</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="about.html">運営者情報</a>
+      <a href="contact.html">お問い合わせ</a>
+    </nav>
+    <p class="copyright">&copy; 2026 サクッとツール</p>
+  </div>
+</footer>
+
+<script src="js/discount.js"></script>
+</body>
+</html>

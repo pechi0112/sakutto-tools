@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>西暦⇔和暦変換 | サクッとツール</title>
+<meta name="description" content="西暦と和暦（明治・大正・昭和・平成・令和）を相互に変換する無料ツール。改元日（1989年1月8日、2019年5月1日など）を日付単位で正確に判定します。履歴書や公的書類の記入に便利です。">
+<!-- TODO: ドメイン確定後、canonical と og:url の https://example.com/ を実際のURLに置換してください -->
+<link rel="canonical" href="https://example.com/wareki.html">
+<meta property="og:title" content="西暦⇔和暦変換 | サクッとツール">
+<meta property="og:description" content="西暦と和暦を日付単位で正確に相互変換。明治・大正・昭和・平成・令和に対応した無料ツール。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://example.com/wareki.html">
+<meta property="og:site_name" content="サクッとツール">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232563eb'/%3E%3Ctext x='50' y='72' font-size='58' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%E3%82%B5%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="site-logo" href="index.html">サクッと<span class="logo-accent">ツール</span></a>
+    <nav class="site-nav" aria-label="ツール一覧">
+      <a href="moji-count.html">文字数カウント</a>
+      <a href="image-resize.html">画像リサイズ</a>
+      <a href="wareki.html">和暦変換</a>
+      <a href="discount.html">割引・税計算</a>
+      <a href="password.html">パスワード生成</a>
+      <a href="unit.html">単位変換</a>
+      <a href="loan.html">ローン計算</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+
+    <h1 class="page-title">西暦⇔和暦変換</h1>
+    <p class="lead">西暦と和暦（明治・大正・昭和・平成・令和）を相互に変換します。改元日を日付単位で正確に判定するので、境界の年（1989年・2019年など）でも間違いません。</p>
+    <p class="privacy-note">入力データはサーバーに送信されません。すべての処理はお使いのブラウザ内で完結します。</p>
+
+    <!-- AD SLOT: 審査通過後にAdSenseコードをここに挿入（コンテンツ上部） -->
+
+    <section class="card" aria-label="西暦から和暦への変換">
+      <h2 style="margin-top:0">西暦 → 和暦</h2>
+      <div class="row">
+        <div class="field">
+          <label for="seireki-year">西暦（年）</label>
+          <input type="number" id="seireki-year" min="1868" max="2200" placeholder="例: 1989">
+        </div>
+        <div class="field">
+          <label for="seireki-month">月</label>
+          <select id="seireki-month"></select>
+        </div>
+        <div class="field">
+          <label for="seireki-day">日</label>
+          <select id="seireki-day"></select>
+        </div>
+      </div>
+      <div class="btn-group">
+        <button type="button" id="to-wareki-btn" class="btn">和暦に変換</button>
+      </div>
+      <div id="wareki-result" class="result-box"><span class="note-text">年月日を指定して「和暦に変換」を押してください。</span></div>
+    </section>
+
+    <section class="card" aria-label="和暦から西暦への変換">
+      <h2 style="margin-top:0">和暦 → 西暦</h2>
+      <div class="row">
+        <div class="field">
+          <label for="era-select">元号</label>
+          <select id="era-select"></select>
+        </div>
+        <div class="field">
+          <label for="era-year">年（元年は1）</label>
+          <input type="number" id="era-year" min="1" max="99" placeholder="例: 7">
+        </div>
+      </div>
+      <div class="btn-group">
+        <button type="button" id="to-seireki-btn" class="btn">西暦に変換</button>
+      </div>
+      <div id="seireki-result" class="result-box"><span class="note-text">元号と年を指定して「西暦に変換」を押してください。</span></div>
+    </section>
+
+    <section>
+      <h2>使い方</h2>
+      <ol>
+        <li><strong>西暦→和暦:</strong> 年・月・日を指定して「和暦に変換」を押すと、その日付の元号と年（例: 平成元年）が表示されます。</li>
+        <li><strong>和暦→西暦:</strong> 元号と年数を選んで「西暦に変換」を押すと、対応する西暦年が表示されます。元年は「1」と入力してください。</li>
+        <li>改元の年（1912年・1926年・1989年・2019年）は日付によって元号が変わるため、月日まで正しく指定するのがポイントです。</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>仕組み・解説</h2>
+      <h3>元号の切り替わり日（改元日）</h3>
+      <p>和暦は「年」ではなく「日付」で切り替わります。このツールは以下の境界日をもとに、日付単位で元号を判定しています。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>元号</th><th>期間</th><th>年数の範囲</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>明治</td><td>1868年10月23日 〜 1912年7月29日</td><td>元年〜45年</td></tr>
+            <tr><td>大正</td><td>1912年7月30日 〜 1926年12月24日</td><td>元年〜15年</td></tr>
+            <tr><td>昭和</td><td>1926年12月25日 〜 1989年1月7日</td><td>元年〜64年</td></tr>
+            <tr><td>平成</td><td>1989年1月8日 〜 2019年4月30日</td><td>元年〜31年</td></tr>
+            <tr><td>令和</td><td>2019年5月1日 〜</td><td>元年〜</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>変換の計算式</h3>
+      <p>和暦の年数は「西暦年 − 元号の開始年 ＋ 1」で求められます。たとえば令和の開始年は2019年なので、2026年は「2026 − 2019 ＋ 1 ＝ 令和8年」です。逆に和暦から西暦は「元号の開始年 ＋ 和暦年 − 1」で計算します。</p>
+      <h3>境界の年に注意</h3>
+      <p>改元の年は、同じ西暦年に2つの元号が存在します。たとえば1989年は1月7日までが「昭和64年」、1月8日からが「平成元年」です。同様に2019年は4月30日までが「平成31年」、5月1日からが「令和元年」です。書類に生年月日などを記入する際は、月日まで確認して元号を選んでください。</p>
+      <p class="note-text">※ 明治5年以前の日本は旧暦（太陰太陽暦）を使用していたため、明治初期の日付を厳密に扱う場合は旧暦と新暦の対応にご注意ください。本ツールは現行のグレゴリオ暦の日付を基準にしています。</p>
+    </section>
+
+    <section>
+      <h2>よくある質問</h2>
+      <div class="faq-item">
+        <h3>1989年1月7日は昭和ですか？平成ですか？</h3>
+        <p>1989年1月7日は「昭和64年」です。平成は翌日の1989年1月8日から始まりました。つまり昭和64年は1月1日から1月7日までの7日間だけ存在します。</p>
+      </div>
+      <div class="faq-item">
+        <h3>2019年4月30日と5月1日はどうなりますか？</h3>
+        <p>2019年4月30日は「平成31年」、2019年5月1日は「令和元年」です。天皇の退位により、平成31年は4月30日で終わり、翌5月1日に令和へ改元されました。</p>
+      </div>
+      <div class="faq-item">
+        <h3>「元年」と「1年」は同じ意味ですか？</h3>
+        <p>同じです。元号が始まった最初の年を正式には「元年」と呼びます。書類では「令和元年」「令和1年」のどちらでも通じますが、公的文書では「元年」と書くのが一般的です。</p>
+      </div>
+      <div class="faq-item">
+        <h3>明治より前の年号にも対応していますか？</h3>
+        <p>対応していません。本ツールは明治（1868年10月23日）以降の日付のみ変換できます。慶応以前の元号は旧暦との対応が複雑なため、専門の暦資料をご参照ください。</p>
+      </div>
+    </section>
+
+    <!-- AD SLOT: 審査通過後にAdSenseコードをここに挿入（コンテンツ下部） -->
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <nav class="footer-nav" aria-label="サイト情報">
+      <a href="index.html">ホーム</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="about.html">運営者情報</a>
+      <a href="contact.html">お問い合わせ</a>
+    </nav>
+    <p class="copyright">&copy; 2026 サクッとツール</p>
+  </div>
+</footer>
+
+<script src="js/wareki.js"></script>
+</body>
+</html>

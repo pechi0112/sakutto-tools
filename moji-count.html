@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文字数カウント | サクッとツール</title>
+<meta name="description" content="テキストを貼り付けるだけで文字数・行数・原稿用紙換算を即表示する無料ツール。X（Twitter）140字、Instagram2200字などSNS別の残り文字数もリアルタイムでわかります。データはサーバーに送信されません。">
+<!-- TODO: ドメイン確定後、canonical と og:url の https://example.com/ を実際のURLに置換してください -->
+<link rel="canonical" href="https://example.com/moji-count.html">
+<meta property="og:title" content="文字数カウント | サクッとツール">
+<meta property="og:description" content="文字数・行数・原稿用紙換算・SNS別残り文字数を即表示する無料ツール。入力データはサーバーに送信されません。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://example.com/moji-count.html">
+<meta property="og:site_name" content="サクッとツール">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232563eb'/%3E%3Ctext x='50' y='72' font-size='58' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%E3%82%B5%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="site-logo" href="index.html">サクッと<span class="logo-accent">ツール</span></a>
+    <nav class="site-nav" aria-label="ツール一覧">
+      <a href="moji-count.html">文字数カウント</a>
+      <a href="image-resize.html">画像リサイズ</a>
+      <a href="wareki.html">和暦変換</a>
+      <a href="discount.html">割引・税計算</a>
+      <a href="password.html">パスワード生成</a>
+      <a href="unit.html">単位変換</a>
+      <a href="loan.html">ローン計算</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+
+    <h1 class="page-title">文字数カウント</h1>
+    <p class="lead">テキストを入力・貼り付けするだけで、文字数・行数・原稿用紙換算・SNS別の残り文字数をリアルタイムに表示します。</p>
+    <p class="privacy-note">入力データはサーバーに送信されません。すべての処理はお使いのブラウザ内で完結します。</p>
+
+    <!-- AD SLOT: 審査通過後にAdSenseコードをここに挿入（コンテンツ上部） -->
+
+    <section class="card" aria-label="文字数カウントツール">
+      <div class="field">
+        <label for="text-input">カウントしたいテキスト</label>
+        <textarea id="text-input" placeholder="ここにテキストを入力または貼り付けてください" autocomplete="off"></textarea>
+      </div>
+      <div class="btn-group">
+        <button type="button" id="clear-btn" class="btn-sub">クリア</button>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat"><div class="stat-value" id="stat-total">0</div><div class="stat-label">文字数（改行・空白含む）</div></div>
+        <div class="stat"><div class="stat-value" id="stat-no-newline">0</div><div class="stat-label">文字数（改行除く）</div></div>
+        <div class="stat"><div class="stat-value" id="stat-no-space">0</div><div class="stat-label">文字数（空白・改行除く）</div></div>
+        <div class="stat"><div class="stat-value" id="stat-lines">0</div><div class="stat-label">行数</div></div>
+        <div class="stat"><div class="stat-value" id="stat-pages">0</div><div class="stat-label">原稿用紙換算（400字）</div></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption class="note-text">SNS別の文字数上限と残り文字数</caption>
+          <thead>
+            <tr><th>サービス</th><th class="num">上限</th><th class="num">残り</th><th>備考</th></tr>
+          </thead>
+          <tbody id="sns-table-body"></tbody>
+        </table>
+      </div>
+      <p class="note-text">※ 各サービスの上限は仕様変更により変わることがあります（2026年時点の情報）。</p>
+    </section>
+
+    <section>
+      <h2>使い方</h2>
+      <ol>
+        <li>上のテキスト欄に、文字数を数えたい文章を入力するか、コピーした文章を貼り付けます。</li>
+        <li>入力と同時に「文字数」「行数」「原稿用紙換算」が自動で更新されます。ボタンを押す必要はありません。</li>
+        <li>下の表で、X（旧Twitter）やInstagramなど各SNSの上限に対して「あと何文字書けるか」を確認できます。上限を超えると赤字で超過分が表示されます。</li>
+        <li>書き直したいときは「クリア」ボタンで全文を消去できます。</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>仕組み・解説</h2>
+      <h3>文字の数え方</h3>
+      <p>このツールは文字を「コードポイント」という単位で数えています。絵文字や「𩸽（ほっけ）」のような特殊な漢字は、コンピュータ内部では2つ分のデータ（サロゲートペア）として扱われるため、単純なプログラムでは2文字と数えられてしまいますが、当ツールでは見た目どおり1文字としてカウントします。</p>
+      <h3>原稿用紙換算</h3>
+      <p>原稿用紙換算は、400字詰め原稿用紙を基準に「改行を除いた文字数 ÷ 400（切り上げ）」で計算しています。実際に原稿用紙へ書く場合は改行や段落で消費するマス目が増えるため、実際の枚数はこれより多くなることがあります。</p>
+      <h3>SNSごとの上限の考え方</h3>
+      <p>X（旧Twitter）の上限は「280単位」で、日本語などの全角文字は1文字＝2単位、半角英数字は1文字＝1単位と数えられます。そのため日本語主体の文章では実質140文字が上限です。当ツールの表は全角換算（140字）を基準にしています。半角英数字だけの文章なら280文字まで投稿できます。</p>
+    </section>
+
+    <section>
+      <h2>よくある質問</h2>
+      <div class="faq-item">
+        <h3>スペース（空白）は文字数に含まれますか？</h3>
+        <p>「文字数（改行・空白含む）」には含まれます。空白を除いた数が知りたい場合は「文字数（空白・改行除く）」の欄をご覧ください。半角スペース・全角スペース・タブのいずれも空白として除外されます。</p>
+      </div>
+      <div class="faq-item">
+        <h3>絵文字は1文字として数えられますか？</h3>
+        <p>基本的な絵文字は1文字として数えます。ただし、肌の色を変えた絵文字や家族の絵文字など、複数の絵文字を組み合わせて1つに見せているもの（結合絵文字）は、内部的には複数文字のため多めにカウントされることがあります。SNS側の数え方も同様に多めになるのが一般的です。</p>
+      </div>
+      <div class="faq-item">
+        <h3>Xに半角英数字だけで投稿する場合は何文字まで？</h3>
+        <p>半角英数字・半角記号のみであれば280文字まで投稿できます。日本語（全角文字）は1文字で2単位を消費するため、日本語主体なら140文字が目安です。当ツールの残数表示は全角換算（140字）基準です。</p>
+      </div>
+      <div class="faq-item">
+        <h3>入力した文章が外部に送られることはありませんか？</h3>
+        <p>ありません。カウント処理はすべてお使いのブラウザ内のJavaScriptで実行され、文章がサーバーへ送信されることは一切ありません。ページを閉じれば入力内容は消えます。</p>
+      </div>
+    </section>
+
+    <!-- AD SLOT: 審査通過後にAdSenseコードをここに挿入（コンテンツ下部） -->
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <nav class="footer-nav" aria-label="サイト情報">
+      <a href="index.html">ホーム</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="about.html">運営者情報</a>
+      <a href="contact.html">お問い合わせ</a>
+    </nav>
+    <p class="copyright">&copy; 2026 サクッとツール</p>
+  </div>
+</footer>
+
+<script src="js/moji-count.js"></script>
+</body>
+</html>
