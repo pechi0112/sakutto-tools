@@ -69,6 +69,9 @@ if (typeof document !== 'undefined') {
         '<p class="note-text">※ 毎月返済額を1円単位に四捨五入して総額を計算した概算値です。実際のローンでは端数調整・ボーナス払い・手数料等により金額が変わります。</p>';
     }
     calcBtn.addEventListener('click', render);
+    calcBtn.addEventListener('click', function () {
+      if (typeof gtag === 'function') { gtag('event', 'tool_use', { tool_name: 'loan', action: 'calculate' }); }
+    });
   });
 }
 

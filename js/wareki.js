@@ -120,6 +120,9 @@ if (typeof document !== 'undefined') {
       }
     }
     toWarekiBtn.addEventListener('click', showToWareki);
+    toWarekiBtn.addEventListener('click', function () {
+      if (typeof gtag === 'function') { gtag('event', 'tool_use', { tool_name: 'wareki', action: 'to_wareki' }); }
+    });
 
     /* --- 和暦 → 西暦 --- */
     const eraSelect = document.getElementById('era-select');
@@ -136,6 +139,7 @@ if (typeof document !== 'undefined') {
     eraSelect.value = '令和';
 
     toSeirekiBtn.addEventListener('click', function () {
+      if (typeof gtag === 'function') { gtag('event', 'tool_use', { tool_name: 'wareki', action: 'to_seireki' }); }
       const n = parseInt(eraYearInput.value, 10);
       const r = warekiToSeireki(eraSelect.value, n);
       if (r.error) {

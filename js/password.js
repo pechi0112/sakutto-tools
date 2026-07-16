@@ -103,6 +103,7 @@ if (typeof document !== 'undefined') {
     }
 
     genBtn.addEventListener('click', function () {
+      if (typeof gtag === 'function') { gtag('event', 'tool_use', { tool_name: 'password', action: 'generate' }); }
       const length = parseInt(lengthInput.value, 10);
       const count = parseInt(countSelect.value, 10);
 

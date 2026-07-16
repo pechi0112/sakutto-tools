@@ -60,6 +60,7 @@ if (typeof document !== 'undefined') {
     rateInput.addEventListener('input', renderDiscount);
     presetBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
+        if (typeof gtag === 'function') { gtag('event', 'tool_use', { tool_name: 'discount', action: 'preset' }); }
         rateInput.value = btn.getAttribute('data-rate');
         renderDiscount();
       });

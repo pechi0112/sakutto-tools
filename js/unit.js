@@ -163,6 +163,7 @@ if (typeof document !== 'undefined') {
     });
 
     swapBtn.addEventListener('click', function () {
+      if (typeof gtag === 'function') { gtag('event', 'tool_use', { tool_name: 'unit', action: 'swap' }); }
       const tmp = fromSelect.value;
       fromSelect.value = toSelect.value;
       toSelect.value = tmp;

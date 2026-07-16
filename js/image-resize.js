@@ -105,6 +105,7 @@ if (typeof document !== 'undefined') {
     /* 変換処理 */
     processBtn.addEventListener('click', function () {
       if (!original) { return; }
+      if (typeof gtag === 'function') { gtag('event', 'tool_use', { tool_name: 'image-resize', action: 'convert' }); }
       const targetW = Math.floor(parseFloat(widthInput.value));
       if (!isFinite(targetW) || targetW < 1 || targetW > 20000) {
         showError('幅は1〜20000pxの範囲で指定してください。');
@@ -164,6 +165,9 @@ if (typeof document !== 'undefined') {
         dl.href = resultUrl;
         dl.download = fileName;
         dl.textContent = 'ダウンロード（' + fileName + '）';
+        dl.addEventListener('click', function () {
+          if (typeof gtag === 'function') { gtag('event', 'tool_use', { tool_name: 'image-resize', action: 'download' }); }
+        });
         box.appendChild(dl);
 
         resultArea.appendChild(box);

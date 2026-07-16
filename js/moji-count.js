@@ -74,6 +74,7 @@ if (typeof document !== 'undefined') {
 
     input.addEventListener('input', render);
     clearBtn.addEventListener('click', function () {
+      if (typeof gtag === 'function') { gtag('event', 'tool_use', { tool_name: 'moji-count', action: 'clear' }); }
       input.value = '';
       render();
       input.focus();
