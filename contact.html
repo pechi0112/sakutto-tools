@@ -19,6 +19,14 @@
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-G128VDFLH3"></script>
 <script>
+  (function () {
+    try {
+      var p = new URLSearchParams(location.search).get('ga');
+      if (p === 'off') localStorage.setItem('ga_optout', '1');
+      if (p === 'on') localStorage.removeItem('ga_optout');
+      if (localStorage.getItem('ga_optout') === '1') { window['ga-disable-G-G128VDFLH3'] = true; }
+    } catch (e) {}
+  })();
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
