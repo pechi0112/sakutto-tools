@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # TODO（人間の作業）: ドメイン確定後、下のURLを実際のドメインに置換してください
-Sitemap: https://example.com/sitemap.xml
+Sitemap: https://pechi0112.github.io/sakutto-tools/sitemap.xml

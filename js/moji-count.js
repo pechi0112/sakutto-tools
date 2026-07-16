@@ -2,12 +2,11 @@
 
 /* SNS別の文字数上限（2026年時点の一般的な仕様。変更される場合あり） */
 const SNS_LIMITS = [
-  { name: 'X（旧Twitter）ポスト', limit: 140, note: '半角英数字のみなら280字まで' },
+  { name: 'X（旧Twitter）ポスト', limit: 140, note: '無料アカウントの場合。半角英数字のみなら280字、Premiumは最大2.5万字' },
   { name: 'Instagram キャプション', limit: 2200, note: '' },
   { name: 'Instagram プロフィール', limit: 150, note: '' },
-  { name: 'note つぶやき', limit: 280, note: '' },
   { name: 'YouTube タイトル', limit: 100, note: '' },
-  { name: 'LINE ステータスメッセージ', limit: 500, note: '' }
+  { name: 'LINE ステータスメッセージ', limit: 500, note: '一覧画面には先頭の約24文字のみ表示' }
 ];
 
 /* サロゲートペア（絵文字など）を1文字として数えるためコードポイント単位でカウント */

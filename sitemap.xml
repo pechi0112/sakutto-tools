@@ -1,48 +1,47 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- TODO（人間の作業）: ドメイン確定後、このファイル内の https://example.com/ をすべて実際のURLに置換してください -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://example.com/</loc>
+    <loc>https://pechi0112.github.io/sakutto-tools/</loc>
     <lastmod>2026-07-16</lastmod>
   </url>
   <url>
-    <loc>https://example.com/moji-count.html</loc>
+    <loc>https://pechi0112.github.io/sakutto-tools/moji-count.html</loc>
     <lastmod>2026-07-16</lastmod>
   </url>
   <url>
-    <loc>https://example.com/image-resize.html</loc>
+    <loc>https://pechi0112.github.io/sakutto-tools/image-resize.html</loc>
     <lastmod>2026-07-16</lastmod>
   </url>
   <url>
-    <loc>https://example.com/wareki.html</loc>
+    <loc>https://pechi0112.github.io/sakutto-tools/wareki.html</loc>
     <lastmod>2026-07-16</lastmod>
   </url>
   <url>
-    <loc>https://example.com/discount.html</loc>
+    <loc>https://pechi0112.github.io/sakutto-tools/discount.html</loc>
     <lastmod>2026-07-16</lastmod>
   </url>
   <url>
-    <loc>https://example.com/password.html</loc>
+    <loc>https://pechi0112.github.io/sakutto-tools/password.html</loc>
     <lastmod>2026-07-16</lastmod>
   </url>
   <url>
-    <loc>https://example.com/unit.html</loc>
+    <loc>https://pechi0112.github.io/sakutto-tools/unit.html</loc>
     <lastmod>2026-07-16</lastmod>
   </url>
   <url>
-    <loc>https://example.com/loan.html</loc>
+    <loc>https://pechi0112.github.io/sakutto-tools/loan.html</loc>
     <lastmod>2026-07-16</lastmod>
   </url>
   <url>
-    <loc>https://example.com/privacy.html</loc>
+    <loc>https://pechi0112.github.io/sakutto-tools/privacy.html</loc>
     <lastmod>2026-07-16</lastmod>
   </url>
   <url>
-    <loc>https://example.com/about.html</loc>
+    <loc>https://pechi0112.github.io/sakutto-tools/about.html</loc>
     <lastmod>2026-07-16</lastmod>
   </url>
   <url>
-    <loc>https://example.com/contact.html</loc>
+    <loc>https://pechi0112.github.io/sakutto-tools/contact.html</loc>
     <lastmod>2026-07-16</lastmod>
   </url>
 </urlset>
