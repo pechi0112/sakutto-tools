@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SNS別の文字数制限まとめと、収まらない時の削り方 | サクッとツール</title>
+<meta name="description" content="X（旧Twitter）・Instagram・YouTube・LINEの文字数上限を一覧表で整理。Xの全角・半角の数え方の仕組み、上限に収まらない文章を意味を変えずに削る実務テクニックを解説します。">
+<link rel="canonical" href="https://pechi0112.github.io/column-sns-mojisu.html">
+<meta property="og:title" content="SNS別の文字数制限まとめと、収まらない時の削り方 | サクッとツール">
+<meta property="og:description" content="X・Instagram・YouTube・LINEの文字数上限一覧と、上限オーバーの文章を削るコツを解説。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://pechi0112.github.io/column-sns-mojisu.html">
+<meta property="og:site_name" content="サクッとツール">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232563eb'/%3E%3Ctext x='50' y='72' font-size='58' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%E3%82%B5%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6984053765231680" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G128VDFLH3"></script>
+<script>
+  (function () {
+    try {
+      var p = new URLSearchParams(location.search).get('ga');
+      if (p === 'off') localStorage.setItem('ga_optout', '1');
+      if (p === 'on') localStorage.removeItem('ga_optout');
+      if (localStorage.getItem('ga_optout') === '1') { window['ga-disable-G-G128VDFLH3'] = true; }
+    } catch (e) {}
+  })();
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-G128VDFLH3');
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="site-logo" href="index.html">サクッと<span class="logo-accent">ツール</span></a>
+    <nav class="site-nav" aria-label="ツール一覧">
+      <a href="moji-count.html">文字数カウント</a>
+      <a href="image-resize.html">画像リサイズ</a>
+      <a href="wareki.html">和暦変換</a>
+      <a href="discount.html">割引・税計算</a>
+      <a href="password.html">パスワード生成</a>
+      <a href="unit.html">単位変換</a>
+      <a href="loan.html">ローン計算</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+
+    <h1 class="page-title">SNS別の文字数制限まとめと、収まらない時の削り方</h1>
+    <p class="lead">SNSの投稿には、それぞれ文字数の上限があります。書き上げた文章が「あと十数文字オーバー」で投稿できない、という経験は誰にでもあるはずです。この記事では主要SNSの文字数上限を一覧で整理し、意味を変えずに文章を削るための実務的なコツを紹介します。</p>
+
+    <!-- AD SLOT: 審査通過後にAdSenseコードをここに挿入（コンテンツ上部） -->
+
+    <section>
+      <h2>主要SNSの文字数上限一覧</h2>
+      <div class="table-wrap">
+        <table>
+          <caption class="note-text">主要SNSの文字数上限（2026年時点。仕様変更で変わる場合があります）</caption>
+          <thead>
+            <tr><th>サービス・項目</th><th class="num">上限</th><th>備考</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>X（旧Twitter）ポスト</td><td class="num">140字</td><td>全角換算。半角英数字のみなら280字。Premium（有料）は最大2.5万字の長文投稿が可能</td></tr>
+            <tr><td>Instagram キャプション</td><td class="num">2,200字</td><td>本文はフィード上で途中から折りたたまれる</td></tr>
+            <tr><td>Instagram プロフィール（自己紹介）</td><td class="num">150字</td><td></td></tr>
+            <tr><td>YouTube 動画タイトル</td><td class="num">100字</td><td>検索結果や関連動画欄では末尾が省略表示されることがある</td></tr>
+            <tr><td>LINE ステータスメッセージ</td><td class="num">500字</td><td>友だち一覧には先頭の約24文字のみ表示</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>自分の文章が今それぞれの上限に対して「あと何文字書けるか」は、当サイトの<a href="moji-count.html">文字数カウントツール</a>に貼り付ければ一覧で確認できます。</p>
+    </section>
+
+    <section>
+      <h2>Xの文字数は「単位」で数えられている</h2>
+      <p>Xの上限は正確には「280単位」というルールで管理されています。日本語・中国語・韓国語などの全角文字は1文字＝2単位、半角英数字や半角記号は1文字＝1単位として数えられるため、日本語主体の投稿では実質140文字、英語だけの投稿なら280文字まで書けることになります。日本語と英単語が混ざった文章では、上限は140字と280字の間のどこかになります。</p>
+      <p>もう1つ覚えておきたいのがURLの扱いです。Xに貼ったURLは長さに関係なく短縮リンクに変換され、一定の文字数（半角23字分）を消費する仕様です。長いURLを貼っても本文が丸ごと圧迫されるわけではない一方、どんなに短いURLでも同じだけ消費します。</p>
+      <p>なお、有料プランのXプレミアムでは最大2.5万字の長文投稿が可能ですが、タイムライン上では冒頭部分だけが表示され「さらに表示」で展開される形式になります。長文が読まれるかどうかは冒頭の数行で決まる点は、140字時代と変わりません。</p>
+    </section>
+
+    <section>
+      <h2>収まらない時の削り方 — 意味を変えずに縮める7つの手順</h2>
+      <p>文字数オーバーの文章を削るときは、やみくもに文を消すのではなく、「情報を減らさずに表現を圧縮する」ことから始めるのが基本です。効果の大きい順に並べると次のようになります。</p>
+      <ol>
+        <li><strong>重複を消す</strong> — 「まず最初に」「あとで後述します」のような重ね言葉、同じ内容の言い換えの繰り返しを削ります。</li>
+        <li><strong>接続詞・クッション言葉を削る</strong> — 「ですので」「ということで」「個人的には」などは、なくても意味が通ることがほとんどです。</li>
+        <li><strong>漢字化・熟語化する</strong> — 「することができます」→「できます」、「〜について説明します」→「〜を解説」。動詞まわりの冗長表現は大幅に縮みます。</li>
+        <li><strong>体言止め・箇条書きに変える</strong> — 文末の「〜です」「〜ます」を体言止めにするだけで1文あたり数文字ずつ稼げます。</li>
+        <li><strong>記号を活用する</strong> — 「および」→「・」、「から」→「〜」など。ただし多用すると読みにくくなるため2〜3か所まで。</li>
+        <li><strong>数字とアルファベットを半角にする</strong> — Xでは全角数字は2単位、半角数字は1単位です。「２０２６年」を「2026年」にするだけで4単位分縮みます。</li>
+        <li><strong>それでも入らなければ内容を分ける</strong> — Xならスレッド（連続投稿）に分割する、Instagramなら画像内テキストに情報を逃がすなど、器のほうを変えます。</li>
+      </ol>
+      <p>削る作業は「書く→数える→削る→また数える」の繰り返しです。<a href="moji-count.html">文字数カウントツール</a>は入力と同時にSNS別の残り文字数が更新されるので、この往復作業を1画面で完結できます。</p>
+    </section>
+
+    <section>
+      <h2>上限より大事な「見える範囲」</h2>
+      <p>実務では、上限文字数そのものより「折りたたまれずに見える範囲」を意識するほうが効果的です。Instagramのキャプションは上限2,200字ですが、フィード上では冒頭の1〜2行の後に「続きを読む」で折りたたまれます。YouTubeのタイトルは上限100字でも、検索結果や関連動画欄では末尾が省略されることがあります。LINEのステータスメッセージは500字まで書けますが、友だち一覧に表示されるのは先頭の約24文字だけです。</p>
+      <p>つまりどのSNSでも、<strong>伝えたい結論やキーワードは冒頭に置く</strong>のが鉄則です。上限に収めることはスタートラインであって、読まれるかどうかは最初の1行で決まります。</p>
+    </section>
+
+    <section>
+      <h2>よくある質問</h2>
+      <div class="faq-item">
+        <h3>ハッシュタグやメンションも文字数に含まれますか？</h3>
+        <p>含まれます。Xでは「#」「@」を含むタグ・メンションも本文と同じように単位を消費します（半角の#やアルファベットは1単位、日本語タグの文字は2単位）。Instagramのキャプションでも、ハッシュタグは2,200字の上限に含まれます。タグを多用する場合は、その分本文に使える文字数が減ることを見込んでおきましょう。</p>
+      </div>
+      <div class="faq-item">
+        <h3>絵文字は何文字として数えられますか？</h3>
+        <p>Xでは絵文字は種類にかかわらず2単位（全角1文字相当）として数えられるのが基本です。ただし、肌の色を変えた絵文字や家族の絵文字のように複数の絵文字を組み合わせたものは、内部的に複数文字分として扱われ、見た目より多く消費されることがあります。上限ぎりぎりで絵文字を使う場合は、投稿画面のカウンターで最終確認するのが安全です。</p>
+      </div>
+      <div class="faq-item">
+        <h3>改行やスペースは文字数に含まれますか？</h3>
+        <p>含まれます。改行もスペースも1文字（Xでは1単位）としてカウントされるのが一般的です。見やすさのために改行を多用すると、その分だけ本文に使える文字数が減ります。当サイトの文字数カウントツールでは「改行・空白を含む文字数」と「除いた文字数」の両方を表示しているので、調整の目安にしてください。</p>
+      </div>
+      <div class="faq-item">
+        <h3>文字数上限は今後も変わらないのですか？</h3>
+        <p>変わる可能性があります。SNSの文字数仕様はサービス側の判断で変更されることがあり、実際にXの長文投稿機能のように後から拡張された例もあります。本記事の数値は2026年時点で確認したもので、投稿前には各サービスの投稿画面での表示を最終的な基準にしてください。</p>
+      </div>
+    </section>
+
+    <!-- AD SLOT: 審査通過後にAdSenseコードをここに挿入（コンテンツ下部） -->
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <nav class="footer-nav" aria-label="サイト情報">
+      <a href="index.html">ホーム</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="about.html">運営者情報</a>
+      <a href="contact.html">お問い合わせ</a>
+    </nav>
+    <p class="footer-note"><a href="https://note.com/pechi1220_lab" target="_blank" rel="noopener">運営の実験記録はnote「ぺちラボ」で公開中</a></p>
+    <p class="copyright">&copy; 2026 サクッとツール</p>
+  </div>
+</footer>
+
+</body>
+</html>

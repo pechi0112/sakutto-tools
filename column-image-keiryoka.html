@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>画像を軽くする実務 — リサイズと圧縮の使い分けと画質の落とし穴 | サクッとツール</title>
+<meta name="description" content="画像ファイルを軽くする2つの手段「リサイズ」と「圧縮」の違い、JPEG・PNG・WebPの使い分け、品質設定の目安、再圧縮による画質劣化などの落とし穴を実務目線で解説します。">
+<link rel="canonical" href="https://pechi0112.github.io/column-image-keiryoka.html">
+<meta property="og:title" content="画像を軽くする実務 — リサイズと圧縮の使い分けと画質の落とし穴 | サクッとツール">
+<meta property="og:description" content="リサイズと圧縮の違い、JPEG・PNG・WebPの使い分け、品質設定の目安と画質劣化の落とし穴を解説。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://pechi0112.github.io/column-image-keiryoka.html">
+<meta property="og:site_name" content="サクッとツール">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232563eb'/%3E%3Ctext x='50' y='72' font-size='58' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%E3%82%B5%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6984053765231680" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G128VDFLH3"></script>
+<script>
+  (function () {
+    try {
+      var p = new URLSearchParams(location.search).get('ga');
+      if (p === 'off') localStorage.setItem('ga_optout', '1');
+      if (p === 'on') localStorage.removeItem('ga_optout');
+      if (localStorage.getItem('ga_optout') === '1') { window['ga-disable-G-G128VDFLH3'] = true; }
+    } catch (e) {}
+  })();
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-G128VDFLH3');
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="site-logo" href="index.html">サクッと<span class="logo-accent">ツール</span></a>
+    <nav class="site-nav" aria-label="ツール一覧">
+      <a href="moji-count.html">文字数カウント</a>
+      <a href="image-resize.html">画像リサイズ</a>
+      <a href="wareki.html">和暦変換</a>
+      <a href="discount.html">割引・税計算</a>
+      <a href="password.html">パスワード生成</a>
+      <a href="unit.html">単位変換</a>
+      <a href="loan.html">ローン計算</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+
+    <h1 class="page-title">画像を軽くする実務 — リサイズと圧縮の使い分けと画質の落とし穴</h1>
+    <p class="lead">「画像が重くてアップロードできない」「メールに添付できない」「サイトの表示が遅い」。こうした問題の解決策は突き詰めると「リサイズ」と「圧縮」の2つしかありません。この記事では両者の違いと使い分け、形式（JPEG・PNG・WebP）の選び方、そしてやりがちな画質の失敗パターンを整理します。</p>
+
+    <!-- AD SLOT: 審査通過後にAdSenseコードをここに挿入（コンテンツ上部） -->
+
+    <section>
+      <h2>リサイズと圧縮は別の作業</h2>
+      <h3>リサイズ — ピクセル数そのものを減らす</h3>
+      <p>リサイズは、画像の縦横のピクセル数を減らす処理です。例えば幅4,000pxの写真を幅1,280pxに縮小すると、面積ベースでは元の約10分の1の画素数になり、ファイルサイズも大きく減ります。ファイルを軽くする効果は圧縮より大きいことが多く、<strong>画像軽量化の第一手はまずリサイズ</strong>と考えて差し支えありません。ただし一度減らしたピクセルは元に戻せないため、原本は別に残しておくのが原則です。</p>
+      <h3>圧縮 — 同じピクセル数のままデータの持ち方を工夫する</h3>
+      <p>圧縮は、ピクセル数を変えずにデータの記録方法を効率化してファイルを小さくする処理です。圧縮には、画質を一切落とさずに縮める「可逆圧縮」（PNGなど）と、人の目に分かりにくい情報を捨てて大きく縮める「非可逆圧縮」（JPEGや品質指定時のWebP）があります。非可逆圧縮は品質設定を下げるほど軽くなりますが、その分画質が劣化します。</p>
+      <p>実務の手順としては「①表示に必要な幅までリサイズする → ②用途に合う形式と品質で保存する」の2段階で考えると迷いません。</p>
+    </section>
+
+    <section>
+      <h2>JPEG・PNG・WebP の使い分け</h2>
+      <div class="table-wrap">
+        <table>
+          <caption class="note-text">主要3形式の特徴と向いている用途</caption>
+          <thead>
+            <tr><th>形式</th><th>圧縮方式</th><th>透過</th><th>向いている画像</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>JPEG</td><td>非可逆</td><td>×</td><td>写真全般。色数が多くグラデーションの多い画像</td></tr>
+            <tr><td>PNG</td><td>可逆</td><td>○</td><td>スクリーンショット・図表・ロゴ・透過が必要な画像</td></tr>
+            <tr><td>WebP</td><td>非可逆・可逆両対応</td><td>○</td><td>Web掲載全般。同画質ならJPEGより2〜3割小さくできる</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>迷ったときの目安はシンプルです。<strong>写真ならJPEG、文字や図が入った画面キャプチャならPNG、Webサイトに載せるならWebP</strong>。WebPは現在の主要ブラウザすべてが表示に対応しており、Web用途では第一候補にできます。一方、社外とのファイルのやり取りでは、相手の環境や提出先の指定によってはJPEG・PNGのほうが無難な場面も残っています。</p>
+    </section>
+
+    <section>
+      <h2>品質設定の目安 — 80%前後が実務の基準</h2>
+      <p>JPEGとWebPの「品質」は、非可逆圧縮でどこまで情報を捨てるかの設定です。経験則として、<strong>品質70〜85%の範囲なら見た目の劣化はほとんど分からないまま、ファイルサイズを大きく減らせます</strong>。ブログやSNS投稿なら80%前後を基準にし、とにかく軽さを優先したい場合に60%程度まで下げて様子を見る、という使い方が実務的です。</p>
+      <p>品質を50%以下まで下げると、輪郭のまわりにモヤモヤしたノイズ（モスキートノイズ）や、グラデーションの縞模様（バンディング）が目立ち始めます。品質100%は「劣化が最小」なだけでファイルはかなり大きくなるため、配布用としては過剰なことが多い設定です。</p>
+    </section>
+
+    <section>
+      <h2>やりがちな画質の落とし穴</h2>
+      <h3>1. 文字入りのスクリーンショットをJPEGで保存する</h3>
+      <p>JPEGの非可逆圧縮は、文字の輪郭のようなくっきりした境界が苦手です。文字のまわりにノイズがにじみ、読みにくくなります。マニュアル用のキャプチャや図表はPNG（またはWebP）で保存しましょう。</p>
+      <h3>2. JPEGを何度も編集・再保存する</h3>
+      <p>JPEGは保存のたびに非可逆圧縮がかかるため、「開いて少し直して保存」を繰り返すと劣化が蓄積していきます。編集を繰り返す作業中はPNGなど可逆形式で保持し、最後の書き出しだけJPEGにするのが安全です。</p>
+      <h3>3. 透過PNGをJPEGに変換して背景が白くなる</h3>
+      <p>JPEGは透過を扱えないため、透過付きPNGをJPEGに変換すると透過部分は背景色（一般に白）で塗りつぶされます。ロゴやアイコンなど透過を保ちたい画像は、PNGのままかWebPに変換してください。</p>
+      <h3>4. 小さい画像を拡大してしまう</h3>
+      <p>リサイズで元より大きい幅を指定すると、足りない画素を引き伸ばして補うため、ぼやけた画像になります。拡大しても画質は良くならない、と覚えておきましょう。</p>
+      <h3>5. 縮小しすぎて用途に足りなくなる</h3>
+      <p>Web表示なら幅1,280〜1,920px、ブログ本文の挿絵なら幅800px程度が目安ですが、印刷に使う可能性がある画像は多めの画素数が必要です。用途が確定していない画像は、原本を残したうえで縮小版を作るようにしてください。</p>
+    </section>
+
+    <section>
+      <h2>ブラウザだけで完結する軽量化</h2>
+      <p>ここまでの作業（リサイズ→形式選択→品質設定）は、専用ソフトを入れなくてもブラウザだけで完結できます。当サイトの<a href="image-resize.html">画像リサイズ・圧縮ツール</a>は、画像をドラッグ&amp;ドロップして幅と形式・品質を選ぶだけで、変換後のファイルサイズを確認しながらダウンロードできます。処理はすべてお使いの端末内で行われ、画像がサーバーにアップロードされることはないため、社外秘の資料や個人的な写真でも安心して使えます。</p>
+    </section>
+
+    <section>
+      <h2>よくある質問</h2>
+      <div class="faq-item">
+        <h3>リサイズと圧縮、どちらを先にやるべきですか？</h3>
+        <p>リサイズが先です。表示に必要なサイズまでピクセル数を減らしてから、形式と品質を選んで保存（圧縮）します。大きいピクセル数のまま品質だけを下げると、劣化のわりにサイズが減らない非効率な結果になりがちです。なお多くのツールでは、リサイズ後の保存時に圧縮も同時に行われるため、実際の操作は1回で済みます。</p>
+      </div>
+      <div class="faq-item">
+        <h3>WebPで保存しておけば常に最適ですか？</h3>
+        <p>Web掲載が目的なら多くの場合WebPが有力ですが、常に最適とは限りません。提出先がJPEGやPNGを指定している場合や、古いソフトウェアで開く必要がある場合には、互換性の高いJPEG・PNGを選ぶほうが確実です。用途が「Webで表示する」ならWebP、「相手に渡す」なら相手の環境に合わせる、と考えるのが実務的です。</p>
+      </div>
+      <div class="faq-item">
+        <h3>画質を落とさずにファイルサイズを半分にできますか？</h3>
+        <p>元の画像次第です。撮って出しの写真は品質に余裕を持たせて保存されていることが多く、品質80%前後での再保存や適切なリサイズだけで、見た目がほぼ変わらないままサイズが大幅に減るケースはよくあります。一方、すでに強く圧縮された画像をさらに縮めようとすると劣化が目に見えて進むため、変換後のプレビューを確認しながら調整してください。</p>
+      </div>
+      <div class="faq-item">
+        <h3>写真の容量を減らすと個人情報も消えますか？</h3>
+        <p>ツールによります。写真には撮影日時や位置情報（GPS）などのExifメタデータが含まれることがあります。当サイトの画像リサイズツールのようにCanvasで描き直して再生成する方式では、変換後の画像に元のExifメタデータは引き継がれません。ただし写り込みなど画像そのものに含まれる情報は残るため、公開前に内容自体の確認は必要です。</p>
+      </div>
+    </section>
+
+    <!-- AD SLOT: 審査通過後にAdSenseコードをここに挿入（コンテンツ下部） -->
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <nav class="footer-nav" aria-label="サイト情報">
+      <a href="index.html">ホーム</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="about.html">運営者情報</a>
+      <a href="contact.html">お問い合わせ</a>
+    </nav>
+    <p class="footer-note"><a href="https://note.com/pechi1220_lab" target="_blank" rel="noopener">運営の実験記録はnote「ぺちラボ」で公開中</a></p>
+    <p class="copyright">&copy; 2026 サクッとツール</p>
+  </div>
+</footer>
+
+</body>
+</html>
